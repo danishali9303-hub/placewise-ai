@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlaceWise — Placement Intelligence Platform</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%232563EB'/%3E%3Cstop offset='55%25' stop-color='%2338BDF8'/%3E%3Cstop offset='100%25' stop-color='%232EE59D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%23030816'/%3E%3Cpath d='M16 46V18h16c7 0 12 4.5 12 11s-5 11-12 11H24' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M30 46l18-18m0 0H38m10 0v10' fill='none' stroke='%232EE59D' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" class="fixed inset-0 z-50 pointer-events-none hidden"></canvas>
+  <div id="toast-root" class="fixed top-4 right-4 z-50 flex flex-col gap-2 no-print"></div>
+
+  <!-- FLOATING WORKSPACE SWITCHER PILL (Landing Only) -->
+  <div id="floating-switcher" class="floating-switcher no-print">
+    <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live Workspace
+    </span>
+    <button onclick="quickLogin('s1@gmail.com','Student@123')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sky-500/15 text-sky-400 hover:bg-sky-500 hover:text-white transition flex items-center gap-1.5">
+      <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Student
+    </button>
+    <button onclick="quickLogin('s4@gmail.com','Student@123')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white transition hidden lg:inline-flex items-center gap-1.5">
+      <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Backlog
+    </button>
+    <button onclick="quickLogin('s6@gmail.com','Student@123')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 hover:bg-amber-500 hover:text-white transition hidden lg:inline-flex items-center gap-1.5">
+      <i data-lucide="git-branch" class="w-3.5 h-3.5"></i> Borderline
+    </button>
+    <button onclick="quickLogin('c1@gmail.com','Company@123')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-blue-500/15 text-blue-400 hover:bg-blue-600 hover:text-white transition flex items-center gap-1.5">
+      <i data-lucide="building-2" class="w-3.5 h-3.5"></i> Recruiter
+    </button>
+    <button onclick="quickLogin('admin@gmail.com','Admin@123')" class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5">
+      <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Placement Cell
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LANDING PAGE — MIDNIGHT BLUEPRINT SHOWCASE                            -->
+  <!-- ===================================================================== -->
+  <div id="landing-view" class="min-h-screen flex flex-col pb-20">
+    <header class="sticky top-0 z-30 panel-soft border-b border-[var(--border)]">
+      <div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
+        <!-- Geometric Dual-Lockup App Mark -->
+        <a href="#" class="flex items-center gap-3 no-underline group">
+          <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0 transition-transform group-hover:scale-105">
+            <defs>
+              <linearGradient id="pwMark" x1="6" y1="58" x2="58" y2="6" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2563EB"/><stop offset="52%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2EE59D"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="15" fill="#081124"/>
+            <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" stroke="url(#pwMark)" stroke-opacity="0.45" stroke-width="1.5"/>
+            <path d="M17 47V18H33C40.2 18 45 22.3 45 28.5C45 34.7 40.2 39 33 39H24.5" stroke="url(#pwMark)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M31 47L49 29M49 29H39M49 29V39" stroke="#2EE59D" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="font-extrabold text-lg tracking-tight leading-none">Place<span style="color:var(--mint)">Wise</span></div>
+            <div class="text-[10px] tracking-[0.18em] uppercase font-bold mt-0.5" style="color:var(--cyan)">Placement Intelligence</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-xs font-semibold" style="color:var(--muted)">
+          <a href="#bento-showcase" class="hover:text-[var(--text)] transition">Interactive Suite</a>
+          <a href="#architecture-strip" class="hover:text-[var(--text)] transition">Architecture</a>
+          <button onclick="openVerifyModal()" class="hover:text-[var(--mint)] transition flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Verify Offer
+          </button>
+          <button onclick="openTelemetryDrawer()" class="hover:text-[var(--cyan)] transition flex items-center gap-1.5">
+            <i data-lucide="activity" class="w-3.5 h-3.5"></i> System Internals
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTheme(event)" class="btn-ghost text-xs py-2 px-3" title="Switch Midnight Blueprint / Executive Light">
+            <i data-lucide="sun-moon" class="w-3.5 h-3.5"></i>
+            <span id="theme-label-landing" class="hidden sm:inline">Light</span>
+          </button>
+          <button onclick="openAuthModal('login')" class="btn-ghost text-xs py-2 px-3.5">Sign In</button>
+          <button onclick="openAuthModal('signup')" class="btn-primary text-xs py-2 px-4 hidden sm:inline-flex">
+            Launch Workspace <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-5 pt-12 pb-8 flex-1 w-full space-y-14">
+      <!-- HERO SECTION -->
+      <section class="max-w-4xl mx-auto text-center space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[11px] font-bold tracking-wider uppercase" style="color:var(--cyan)">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          6-Model ML Ensemble · Explainable Trajectories · Signed Campus Offers
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] leading-[1.07] brand-gradient-text">
+          See Every Student's Trajectory.<br class="hidden sm:block" /> Close Every Campus Offer.
+        </h1>
+        <p class="text-sm sm:text-base max-w-2xl mx-auto leading-relaxed" style="color:var(--muted)">
+          One placement intelligence layer connecting students, campus recruiters, and university placement cells—turning academic profiles into transparent unlock paths, live Kanban pipelines, and HMAC-signed offer letters.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button onclick="openAuthModal('login')" class="btn-primary text-sm px-6 py-3">
+            <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Workspace
+          </button>
+          <button onclick="openVerifyModal()" class="btn-ghost text-sm px-5 py-3">
+            <i data-lucide="qr-code" class="w-4 h-4" style="color:var(--mint)"></i> Verify Signed Offer ID
+          </button>
+          <button onclick="openTelemetryDrawer()" class="btn-ghost text-sm px-5 py-3">
+            <i data-lucide="database" class="w-4 h-4" style="color:var(--cyan)"></i> Live Telemetry
+          </button>
+        </div>
+
+        <!-- LIVE CAMPUS PULSE STRIP -->
+        <div class="pt-4 grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto">
+          <div class="panel rounded-xl px-4 py-3 text-left">
+            <div class="text-[10px] uppercase tracking-wider font-bold" style="color:var(--muted)">Campus Cohort</div>
+            <div id="stat-students" class="text-xl font-extrabold mono mt-0.5">—</div>
+          </div>
+          <div class="panel rounded-xl px-4 py-3 text-left">
+            <div class="text-[10px] uppercase tracking-wider font-bold" style="color:var(--muted)">Recruiters</div>
+            <div id="stat-companies" class="text-xl font-extrabold mono mt-0.5">—</div>
+          </div>
+          <div class="panel rounded-xl px-4 py-3 text-left">
+            <div class="text-[10px] uppercase tracking-wider font-bold" style="color:var(--muted)">Roles / Seats</div>
+            <div id="stat-jobs" class="text-xl font-extrabold mono mt-0.5">—</div>
+          </div>
+          <div class="panel rounded-xl px-4 py-3 text-left">
+            <div class="text-[10px] uppercase tracking-wider font-bold" style="color:var(--muted)">ML Ensemble</div>
+            <div id="stat-models" class="text-xl font-extrabold mono mt-0.5" style="color:var(--cyan)">6 Models</div>
+          </div>
+          <div class="panel rounded-xl px-4 py-3 text-left col-span-2 sm:col-span-1">
+            <div class="text-[10px] uppercase tracking-wider font-bold" style="color:var(--muted)">Multi-Tab Sync</div>
+            <div class="text-sm font-extrabold mt-1 flex items-center gap-1.5" style="color:var(--mint)">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Live Active
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASYMMETRICAL 4-TILE PLAYABLE BENTO SHOWCASE -->
+      <section id="bento-showcase" class="grid lg:grid-cols-12 gap-5">
+        <!-- TILE 1 (Large Left): Live Trajectory Sandbox -->
+        <div class="lg:col-span-7 panel spotlight bp-tile rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.16em] font-bold" style="color:var(--cyan)">Interactive Preview 01</div>
+              <h2 class="text-lg font-extrabold tracking-tight mt-0.5">Live Trajectory Sandbox</h2>
+            </div>
+            <span id="hp-consensus" class="chip chip-ok mono">6/6 Models Agree</span>
+          </div>
+
+          <div class="grid sm:grid-cols-12 gap-5 items-center">
+            <div id="hero-gauge-box" class="sm:col-span-5 p-4 rounded-xl border border-[var(--border)] bg-[var(--surface-elev)]"></div>
+            <div class="sm:col-span-7 space-y-4 text-xs">
+              <div>
+                <div class="flex justify-between font-bold mb-1.5"><span>Student CGPA</span><span id="hp-cgpa-v" class="mono" style="color:var(--cyan)">8.2</span></div>
+                <input id="hp-cgpa" type="range" min="5.5" max="9.8" step="0.1" value="8.2" oninput="updateHeroPreview()" class="pw-range" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1.5"><span>Internships Completed</span><span id="hp-int-v" class="mono" style="color:var(--mint)">2</span></div>
+                <input id="hp-int" type="range" min="0" max="3" step="1" value="2" oninput="updateHeroPreview()" class="pw-range" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1.5"><span>Aptitude Score</span><span id="hp-apt-v" class="mono" style="color:var(--cyan)">78</span></div>
+                <input id="hp-apt" type="range" min="40" max="98" step="1" value="78" oninput="updateHeroPreview()" class="pw-range" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)] text-xs">
+            <span style="color:var(--muted)">Projected Campus Role Eligibility</span>
+            <span id="hp-matches" class="font-extrabold mono text-sm" style="color:var(--mint)">64 of 100 Open Roles</span>
+          </div>
+        </div>
+
+        <!-- RIGHT STACK: 3 Playable Micro-Tiles -->
+        <div class="lg:col-span-5 space-y-5 flex flex-col justify-between">
+          <!-- TILE 2: Interactive Counterfactual Unlock -->
+          <div class="panel spotlight bp-tile rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.16em] font-bold" style="color:var(--cyan)">Interactive Preview 02</div>
+                <div class="font-extrabold text-sm mt-0.5">Counterfactual Unlock Path</div>
+              </div>
+              <span id="hp-unlock-badge" class="chip chip-warn">DREAM · LOCKED</span>
+            </div>
+            <div class="text-xs" style="color:var(--muted)">
+              <strong style="color:var(--text)">FinEdge AI Labs — Junior ML Engineer</strong> · Click the missing skill below to test unlocking:
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="chip chip-ok">Python</span>
+              <span class="chip chip-ok">SQL</span>
+              <button id="hp-docker-btn" onclick="toggleHeroDocker()" class="chip chip-miss cursor-pointer hover:brightness-110 transition">
+                + Add Docker
+              </button>
+              <span id="hp-unlock-score" class="ml-auto text-xs font-extrabold mono" style="color:var(--cyan)">Score 68.4</span>
+            </div>
+          </div>
+
+          <!-- TILE 3: Signed Offer & Tamper Check Preview -->
+          <div class="panel spotlight bp-tile rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.16em] font-bold" style="color:var(--mint)">Interactive Preview 03</div>
+                <div class="font-extrabold text-sm mt-0.5">HMAC-SHA256 Signed Offers</div>
+              </div>
+              <span class="chip chip-ok mono">SHA-256</span>
+            </div>
+            <p class="text-xs leading-relaxed" style="color:var(--muted)">
+              Every campus offer issued from the Recruiter Kanban is cryptographically signed. Altering one character breaks the hash instantly.
+            </p>
+            <button onclick="openVerifyModal()" class="btn-ghost text-xs w-full py-2">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5" style="color:var(--mint)"></i> Test Tamper Verification Live
+            </button>
+          </div>
+
+          <!-- TILE 4: Live 6-Model Telemetry Strip -->
+          <div class="panel spotlight bp-tile rounded-2xl p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="font-extrabold text-xs uppercase tracking-wider" style="color:var(--muted)">6-Model Ensemble Benchmark</div>
+              <span class="text-[11px] mono font-bold" style="color:var(--mint)">5-Fold CV</span>
+            </div>
+            <div id="hero-models-strip" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE & PORTALS OVERVIEW -->
+      <section id="architecture-strip" class="grid md:grid-cols-3 gap-5">
+        <div class="panel spotlight rounded-2xl p-6 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 flex items-center justify-center" style="color:var(--cyan)"><i data-lucide="graduation-cap" class="w-5 h-5"></i></div>
+          <h3 class="font-extrabold text-base">Student Intelligence</h3>
+          <p class="text-xs leading-relaxed" style="color:var(--muted)">6/6 Model Consensus, batch percentiles, inline diverging XAI bars, skill-toggle Trajectory Sandbox, Split-Pane Explorer for all 100 roles, PDF ATS tailor, voice mock interviews, and floating AI Copilot.</p>
+        </div>
+        <div class="panel spotlight rounded-2xl p-6 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-500/15 flex items-center justify-center" style="color:var(--azure)"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+          <h3 class="font-extrabold text-base">Recruiter Studio</h3>
+          <p class="text-xs leading-relaxed" style="color:var(--muted)">Paste-JD Auto-Filler, live Reverse What-If Talent Pool visualizer, 5-column Kanban with 5-second Undo toasts, Slide-Over Candidate Inspector, AI interview questions, direct chat, and signed offers.</p>
+        </div>
+        <div class="panel spotlight rounded-2xl p-6 space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 flex items-center justify-center" style="color:var(--mint)"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+          <h3 class="font-extrabold text-base">Placement Cell Command</h3>
+          <p class="text-xs leading-relaxed" style="color:var(--muted)">Campus Flow Sankey funnel, Macro Bootcamp ROI Simulator, Live Data Drift Detector, 6-Model Lab with fullscreen chart zoom, K-Means PCA, Gmail SMTP alerts, policies, and live SQLite telemetry.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- AUTHENTICATED WORKSPACE SHELL                                         -->
+  <!-- ===================================================================== -->
+  <div id="app-view" class="hidden min-h-screen flex">
+    <!-- Collapsible Architectural Sidebar Rail -->
+    <aside id="app-sidebar" class="shrink-0 panel-soft border-r border-[var(--border)] p-3.5 flex flex-col justify-between hidden md:flex no-print">
+      <div class="space-y-5">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2.5 overflow-hidden">
+            <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+              <defs><linearGradient id="sbMark" x1="6" y1="58" x2="58" y2="6" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#2563EB"/><stop offset="55%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2EE59D"/></linearGradient></defs>
+              <rect width="64" height="64" rx="15" fill="#081124"/>
+              <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" stroke="url(#sbMark)" stroke-opacity="0.45" stroke-width="1.5"/>
+              <path d="M17 47V18H33C40.2 18 45 22.3 45 28.5C45 34.7 40.2 39 33 39H24.5" stroke="url(#sbMark)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M31 47L49 29M49 29H39M49 29V39" stroke="#2EE59D" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="sb-label truncate">
+              <div class="font-extrabold text-sm leading-none">Place<span style="color:var(--mint)">Wise</span></div>
+              <div id="sidebar-role-badge" class="text-[9px] uppercase tracking-[0.16em] font-bold mt-0.5" style="color:var(--cyan)">STUDENT</div>
+            </div>
+          </div>
+          <button onclick="toggleSidebar()" class="sb-label text-slate-400 hover:text-[var(--text)] p-1 rounded" title="Collapse sidebar">
+            <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" class="space-y-1"></nav>
+      </div>
+
+      <div class="space-y-1 pt-3 border-t border-[var(--border)]">
+        <button onclick="toggleSidebar()" class="nav-item text-xs" title="Toggle rail width">
+          <i data-lucide="panel-left" class="w-4 h-4"></i> <span class="sb-label">Compact Rail</span>
+        </button>
+        <button onclick="openTelemetryDrawer()" class="nav-item text-xs" title="System Internals">
+          <i data-lucide="activity" class="w-4 h-4" style="color:var(--cyan)"></i> <span class="sb-label">System Internals</span>
+        </button>
+        <button onclick="openVerifyModal()" class="nav-item text-xs" title="Verify Signed Offer">
+          <i data-lucide="shield-check" class="w-4 h-4" style="color:var(--mint)"></i> <span class="sb-label">Verify Offer ID</span>
+        </button>
+        <a href="/docs" target="_blank" class="nav-item text-xs" title="Swagger REST API">
+          <i data-lucide="code-2" class="w-4 h-4"></i> <span class="sb-label">Swagger API</span>
+        </a>
+        <button onclick="logout()" class="nav-item text-xs" style="color:var(--coral)" title="Sign Out">
+          <i data-lucide="log-out" class="w-4 h-4"></i> <span class="sb-label">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Slim Executive Breadcrumb Bar -->
+      <header class="panel-soft border-b border-[var(--border)] px-5 py-2.5 flex items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2 text-xs font-semibold truncate">
+          <span class="hidden sm:inline" style="color:var(--muted)">PlaceWise</span>
+          <span class="hidden sm:inline" style="color:var(--muted)">/</span>
+          <span id="bc-role" class="capitalize" style="color:var(--cyan)">Student</span>
+          <span style="color:var(--muted)">/</span>
+          <h2 id="page-title" class="font-extrabold text-sm sm:text-base truncate">Overview</h2>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border border-[var(--border)]" style="color:var(--mint)" title="Multi-tab BroadcastChannel live sync active">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Live Sync
+          </span>
+          <button onclick="openCmdPalette()" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-elev)] text-xs hover:border-[var(--border-strong)] transition" style="color:var(--muted)">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i> Jump <span class="mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800/60 text-slate-300">Ctrl+K</span>
+          </button>
+          <button onclick="toggleProjectorMode()" class="btn-ghost p-2" title="Projector / Full-Width Mode">
+            <i data-lucide="monitor-play" class="w-4 h-4"></i>
+          </button>
+          <button onclick="toggleNotifications()" class="btn-ghost p-2 relative" title="Notifications">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+            <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </button>
+          <button onclick="toggleTheme(event)" class="btn-ghost p-2" title="Toggle Dark / Light Theme">
+            <i data-lucide="sun-moon" class="w-4 h-4"></i>
+          </button>
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-[var(--border)]">
+            <div id="user-avatar" class="w-7 h-7 rounded-lg bg-blue-600/25 border border-sky-400/40 flex items-center justify-center font-bold text-[11px] mono" style="color:var(--cyan)">U</div>
+            <div class="text-xs leading-tight">
+              <div id="user-name" class="font-bold">User</div>
+              <div id="user-email" class="text-[10px]" style="color:var(--muted)">email</div>
+            </div>
+          </div>
+          <button onclick="logout()" class="md:hidden btn-ghost p-2" style="color:var(--coral)"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+        </div>
+      </header>
+
+      <div id="mobile-nav" class="md:hidden flex gap-2 overflow-x-auto px-4 py-2 border-b border-[var(--border)] no-print"></div>
+      <main id="workspace" class="p-5 sm:p-6 max-w-7xl w-full mx-auto flex-1 fade-in"></main>
+    </div>
+  </div>
+
+  <!-- FLOATING GLOBAL AI COPILOT BUTTON & POPOVER (Student Portal Only) -->
+  <button id="copilot-fab" onclick="toggleCopilotDock()" class="hidden fixed bottom-5 right-5 z-40 btn-primary rounded-full px-4 py-3 shadow-2xl no-print">
+    <i data-lucide="bot" class="w-4 h-4"></i> <span class="text-xs font-bold">AI Copilot</span>
+  </button>
+  <div id="copilot-dock" class="hidden fixed bottom-20 right-5 z-40 w-[360px] max-w-[92vw] h-[460px] panel rounded-2xl flex flex-col shadow-2xl no-print">
+    <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i data-lucide="bot" class="w-4 h-4" style="color:var(--mint)"></i>
+        <div><div class="font-extrabold text-xs">PlaceWise Career Copilot</div><div class="text-[10px]" style="color:var(--muted)">Grounded in your live XAI & 100 roles</div></div>
+      </div>
+      <button onclick="toggleCopilotDock()" class="text-slate-400 hover:text-[var(--text)]"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+    <div id="copilot-dock-msgs" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 text-xs"></div>
+    <div class="px-3 pb-2 flex flex-wrap gap-1">
+      <button onclick="askCopilotDock('Why is my score this way?')" class="btn-ghost text-[10px] py-1 px-2">Explain score</button>
+      <button onclick="askCopilotDock('Which companies should I target?')" class="btn-ghost text-[10px] py-1 px-2">Target roles</button>
+      <button onclick="askCopilotDock('How do I improve fastest?')" class="btn-ghost text-[10px] py-1 px-2">Fastest ROI</button>
+    </div>
+    <form onsubmit="event.preventDefault(); askCopilotDock(document.getElementById('dock-chat-in').value)" class="p-3 border-t border-[var(--border)] flex gap-2">
+      <input id="dock-chat-in" class="input-field text-xs py-2" placeholder="Ask about your readiness..." />
+      <button class="btn-primary text-xs px-3 py-2"><i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+    </form>
+  </div>
+
+  <!-- AUTH + FORGOT PASSWORD OTP MODAL -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="panel rounded-2xl max-w-md w-full p-6 relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-[var(--text)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="flex gap-1 mb-5 p-1 rounded-xl bg-[var(--surface-elev)] border border-[var(--border)] text-xs font-bold">
+        <button id="tab-btn-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg bg-blue-600 text-white">Sign In</button>
+        <button id="tab-btn-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-slate-400">Create Account</button>
+        <button id="tab-btn-otp" onclick="switchAuthTab('otp')" class="flex-1 py-2 rounded-lg text-slate-400">Reset OTP</button>
+      </div>
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
+        <div><label class="text-xs font-semibold" style="color:var(--muted)">Email</label><input id="login-email" type="email" required class="input-field mt-1" placeholder="s1@gmail.com" /></div>
+        <div><label class="text-xs font-semibold" style="color:var(--muted)">Password</label><input id="login-pass" type="password" required class="input-field mt-1" placeholder="••••••••" /></div>
+        <button type="submit" class="btn-primary w-full py-2.5">Sign In</button>
+        <div class="pt-2 border-t border-[var(--border)] text-[11px] mono space-y-1" style="color:var(--muted)">
+          <div>Admin: admin@gmail.com / Admin@123</div>
+          <div>Student: s1..s250@gmail.com (s4=Backlog, s6=Borderline) / Student@123</div>
+          <div>Recruiter: c1..c45@gmail.com (c43..c45 Pending) / Company@123</div>
+        </div>
+      </form>
+      <form id="signup-form" onsubmit="handleSignup(event)" class="hidden space-y-3">
+        <div><label class="text-xs font-semibold" style="color:var(--muted)">Workspace Role</label><select id="reg-role" class="input-field mt-1"><option value="student">Student</option><option value="company">Company Recruiter</option></select></div>
+        <div><label class="text-xs font-semibold" style="color:var(--muted)">Full Name / Company Name</label><input id="reg-name" type="text" required class="input-field mt-1" /></div>
+        <div><label class="text-xs font-semibold" style="color:var(--muted)">Email</label><input id="reg-email" type="email" required class="input-field mt-1" /></div>
+        <div><label class="text-xs font-semibold" style="color:var(--muted)">Password (min 6 chars)</label><input id="reg-pass" type="password" required minlength="6" class="input-field mt-1" /></div>
+        <button type="submit" class="btn-primary w-full py-2.5">Create Account</button>
+      </form>
+      <div id="otp-form" class="hidden space-y-3">
+        <div><label class="text-xs font-semibold" style="color:var(--muted)">Registered Email</label><input id="otp-email" type="email" class="input-field mt-1" placeholder="s1@gmail.com" /></div>
+        <button onclick="sendResetOtp()" class="btn-ghost w-full text-xs">Send 6-Digit Email OTP</button>
+        <div id="otp-hint" class="hidden p-2.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-xs"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="otp-code" class="input-field text-xs mono" placeholder="6-digit OTP" />
+          <input id="otp-newpass" type="password" class="input-field text-xs" placeholder="New password" />
+        </div>
+        <button onclick="submitOtpReset()" class="btn-primary w-full text-xs py-2.5">Verify OTP & Reset Password</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD-NAVIGABLE CTRL+K COMMAND PALETTE -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-24 p-4 no-print">
+    <div class="panel rounded-2xl max-w-lg w-full overflow-hidden">
+      <div class="p-3.5 border-b border-[var(--border)] flex items-center gap-2">
+        <i data-lucide="search" class="w-4 h-4" style="color:var(--cyan)"></i>
+        <input id="cmd-input" oninput="renderCmdList()" onkeydown="handleCmdKey(event)" class="bg-transparent border-none outline-none w-full text-sm" style="color:var(--text)" placeholder="Type a workspace or action (use ↑ ↓ Enter)..." />
+        <button onclick="closeCmdPalette()" class="text-[10px] mono px-1.5 py-0.5 rounded border border-[var(--border)]" style="color:var(--muted)">ESC</button>
+      </div>
+      <div id="cmd-list" class="max-h-72 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- VERIFY OFFER LETTER + LIVE HMAC-SHA256 TAMPER TEST MODAL -->
+  <div id="verify-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="panel rounded-2xl max-w-lg w-full p-6 relative space-y-4">
+      <button onclick="document.getElementById('verify-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-[var(--text)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div>
+        <div class="text-[10px] uppercase tracking-[0.16em] font-bold" style="color:var(--mint)">Cryptographic Verification</div>
+        <h3 class="font-extrabold text-lg flex items-center gap-2 mt-0.5"><i data-lucide="shield-check" class="w-5 h-5" style="color:var(--mint)"></i> Verify Signed Offer ID</h3>
+      </div>
+      <p class="text-xs" style="color:var(--muted)">Enter any Offer Verification ID (e.g. <span class="mono">PW-2026-XXXXXX</span>) to inspect its database record and validate its live <strong>HMAC-SHA256</strong> signature.</p>
+      <div class="flex gap-2">
+        <input id="verify-code-in" class="input-field mono text-xs uppercase" placeholder="PW-2026-..." />
+        <button onclick="runVerifyOffer()" class="btn-primary text-xs px-4">Verify</button>
+      </div>
+      <div id="verify-out"></div>
+    </div>
+  </div>
+
+  <!-- TACTILE 3D SIGNED OFFER LETTER MODAL -->
+  <div id="offer-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="offer-card-body" class="panel tilt-card rounded-2xl max-w-xl w-full p-7 relative space-y-4"></div>
+  </div>
+
+  <!-- SYSTEM INTERNALS & LIVE SQLITE/NETWORK TELEMETRY DRAWER -->
+  <div id="telemetry-drawer" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex justify-end no-print">
+    <div class="panel w-full max-w-lg h-full p-5 flex flex-col gap-4 overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.16em] font-bold" style="color:var(--cyan)">Live Production Telemetry</div>
+          <h3 class="font-extrabold text-base">System Internals & Network Inspector</h3>
+        </div>
+        <button onclick="document.getElementById('telemetry-drawer').classList.add('hidden')" class="text-slate-400 hover:text-[var(--text)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="telemetry-body" class="space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- KANBAN SLIDE-OVER CANDIDATE INSPECTOR DRAWER -->
+  <div id="inspector-drawer" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex justify-end no-print">
+    <div class="panel w-full max-w-lg h-full p-5 flex flex-col gap-4 overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.16em] font-bold" style="color:var(--cyan)">Candidate Inspector</div>
+          <h3 id="insp-title" class="font-extrabold text-base">Candidate</h3>
+        </div>
+        <button onclick="document.getElementById('inspector-drawer').classList.add('hidden')" class="text-slate-400 hover:text-[var(--text)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="insp-body" class="space-y-4 text-xs flex-1"></div>
+    </div>
+  </div>
+
+  <!-- DIRECT RECRUITER-STUDENT CHAT DRAWER -->
+  <div id="chat-drawer" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex justify-end no-print">
+    <div class="panel w-full max-w-md h-full p-5 flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+        <div>
+          <h3 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="message-square" class="w-4 h-4" style="color:var(--cyan)"></i> Application Chat</h3>
+          <p id="chat-sub" class="text-xs" style="color:var(--muted)"></p>
+        </div>
+        <button onclick="closeChatDrawer()" class="text-slate-400 hover:text-[var(--text)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="chat-messages" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
+      <form onsubmit="sendDirectMessage(event)" class="flex gap-2 pt-3 border-t border-[var(--border)]">
+        <input id="chat-msg-in" class="input-field text-xs" placeholder="Type a message..." required />
+        <button class="btn-primary text-xs px-4">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS DRAWER -->
+  <div id="notif-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex justify-end no-print">
+    <div class="panel w-full max-w-md h-full p-5 flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-[var(--border)]">
+        <h3 class="font-extrabold text-base flex items-center gap-2"><i data-lucide="bell" class="w-4 h-4" style="color:var(--cyan)"></i> Notifications</h3>
+        <div class="flex gap-2 items-center">
+          <button onclick="markAllRead()" class="text-xs font-bold hover:underline" style="color:var(--cyan)">Mark all read</button>
+          <button onclick="toggleNotifications()" class="text-slate-400 hover:text-[var(--text)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+      </div>
+      <div id="notif-list" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN CHART ZOOM MODAL -->
+  <div id="zoom-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5 no-print">
+    <div class="panel rounded-2xl max-w-5xl w-full p-6 space-y-4 relative">
+      <button onclick="closeChartZoom()" class="absolute top-4 right-4 text-slate-400 hover:text-[var(--text)]"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div>
+        <div class="text-[10px] uppercase tracking-[0.16em] font-bold" style="color:var(--cyan)">Presentation Zoom</div>
+        <h3 id="zoom-title" class="font-extrabold text-lg">Chart</h3>
+      </div>
+      <div class="h-[62vh]"><canvas id="zoom-canvas"></canvas></div>
+      <div id="zoom-caption" class="p-3 rounded-xl bg-[var(--surface-elev)] border border-[var(--border)] text-xs" style="color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

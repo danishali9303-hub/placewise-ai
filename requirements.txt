@@ -1,0 +1,9 @@
+fastapi>=0.115
+uvicorn>=0.32
+python-multipart>=0.0.9
+pydantic>=2.7
+pandas
+numpy
+scikit-learn
+joblib
+pypdf>=4.0
